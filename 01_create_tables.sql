@@ -78,3 +78,21 @@ CREATE OR REPLACE TABLE GPS_REJECTED LIKE RAW_GPS_PINGS;
 CREATE OR REPLACE TABLE GPS_DUPLICATES LIKE RAW_GPS_PINGS;
 CREATE OR REPLACE TABLE STORES_REJECTED LIKE RAW_STORES;
 CREATE OR REPLACE TABLE STORES_DUPLICATES LIKE RAW_STORES;
+
+-- 7. GPS-to-Store Spatial Mapping Output Table (Matches ping_to_store.csv + GEOGRAPHY)
+CREATE OR REPLACE TABLE PING_TO_STORE_MAPPING (
+    ping_id VARCHAR(30),
+    device_id VARCHAR(30),
+    session_id VARCHAR(30),
+    ping_timestamp TIMESTAMP_NTZ,
+    latitude FLOAT,
+    longitude FLOAT,
+    store_id VARCHAR(20),
+    store_name VARCHAR(100),
+    store_category VARCHAR(50),
+    distance_meters FLOAT,
+    is_nearest_store BOOLEAN,
+    catchment_radius_meters INT,
+    mapping_type VARCHAR(100),
+    location GEOGRAPHY
+);
